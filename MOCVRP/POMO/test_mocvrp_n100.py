@@ -26,7 +26,7 @@ from MOCVRPTester import CVRPTester as Tester
 from MOCVRProblemDef import get_random_problems
 ##########################################################################################
 import time
-import hvwfg
+from pymoo.indicators.hv import HV
 
 
 from matplotlib import pyplot as plt
@@ -129,7 +129,7 @@ def main(n_sols = 101):
     #ref = np.array([40,3])   #50
     ref = np.array([60,3])   #100
     
-    hv = hvwfg.wfg(sols.astype(float), ref.astype(float))
+    hv = HV(ref_point=ref.astype(float))(sols.astype(float))
     hv_ratio =  hv / (ref[0] * ref[1])
 
     print('Run Time(s): {:.4f}'.format(total_time))

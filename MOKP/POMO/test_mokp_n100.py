@@ -25,7 +25,7 @@ from MOKPTester import KPTester as Tester
 from MOKProblemDef import get_random_problems
 ##########################################################################################
 import time
-import hvwfg
+from pymoo.indicators.hv import HV
 import pickle
 
 from matplotlib import pyplot as plt
@@ -141,7 +141,7 @@ def main(n_sols = 101):
     ref = np.array([-30,-30])  # refpoint: [40,40] e.g., divide by (40 - 30) * (40 - 30)
     #ref = np.array([-40,-40])  # refpoint: [60,60] e.g., divide by (60 - 40) * (60 - 40)
         
-    hv = hvwfg.wfg(-sols.astype(float), ref.astype(float))
+    hv = HV(ref_point=ref.astype(float))(-sols.astype(float))
   
     hv_ratio =  hv / ((40 - 30) * (40 - 30))
 
